@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guia de Matemática Financeira para Concursos</title>
+<script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg1:#0a1929; --bg2:#132638; --card:#16293d; --border:#22415c;
+  --txt:#eef3f8; --sub:#9db2c4;
+  --c1:#264653; --c2:#2A9D8F; --c3:#E76F51; --c4:#F4A261; --c5:#E9C46A;
+}
+*{box-sizing:border-box;}
+body{margin:0;font-family:'Manrope',system-ui,sans-serif;background:linear-gradient(160deg,var(--bg1),#0d1f30 60%,var(--bg2));color:var(--txt);}
+#container{max-width:1180px;margin:0 auto;padding:32px 20px 60px;}
+.top-bar{display:inline-block;background:var(--c2);color:#0a1929;font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:6px 14px;border-radius:20px;margin-bottom:18px;}
+h1{font-size:44px;font-weight:800;line-height:1.15;margin:0 0 10px;}
+h1 span{color:var(--c2);}
+.subtitle{color:var(--sub);font-size:16px;max-width:720px;margin:0 0 28px;}
+.chart-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px 18px;margin-bottom:32px;}
+.chart-card h2{margin:0 0 4px;font-size:20px;}
+.chart-card p.desc{color:var(--sub);font-size:13.5px;margin:0 0 12px;}
+#growthChart{min-height:320px;}
+.legend-note{display:flex;gap:18px;flex-wrap:wrap;margin-top:8px;font-size:12.5px;color:var(--sub);}
+.legend-note span{display:inline-flex;align-items:center;gap:6px;}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;}
+
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px;position:sticky;top:0;background:linear-gradient(160deg,var(--bg1),#0d1f30);padding:10px 0;z-index:10;}
+.tab-btn{background:var(--card);border:1px solid var(--border);color:var(--sub);padding:9px 14px;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;transition:.2s;}
+.tab-btn:hover{border-color:var(--c2);color:var(--txt);}
+.tab-btn.active{background:var(--c2);color:#0a1929;border-color:var(--c2);}
+
+.topic{display:none;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:26px;margin-bottom:20px;animation:fade .3s ease;}
+.topic.active{display:block;}
+@keyframes fade{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+.topic h3{font-size:24px;margin:0 0 4px;color:var(--c2);}
+.topic .def{color:var(--txt);font-size:15px;line-height:1.6;margin-bottom:18px;border-left:3px solid var(--c3);padding-left:12px;}
+.block-title{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--c4);font-weight:800;margin:20px 0 10px;}
+.formula-box{background:#0d1f30;border:1px solid var(--border);border-radius:10px;padding:16px;margin-bottom:12px;font-size:17px;overflow-x:auto;}
+ul.legend-list{margin:0;padding-left:18px;font-size:14px;line-height:1.7;color:var(--sub);}
+ul.legend-list b{color:var(--txt);}
+.example-box{background:rgba(42,157,143,0.08);border:1px solid var(--c2);border-radius:10px;padding:14px 16px;font-size:14px;line-height:1.7;}
+.example-box b{color:var(--c2);}
+.trap{background:rgba(231,111,81,0.1);border:1px solid var(--c3);border-radius:10px;padding:12px 16px;font-size:13.5px;line-height:1.6;margin-top:6px;}
+.trap b{color:var(--c3);}
+table.cmp{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px;}
+table.cmp th,table.cmp td{border:1px solid var(--border);padding:9px 10px;text-align:left;}
+table.cmp th{background:#0d1f30;color:var(--c4);}
+table.cmp td{color:var(--sub);}
+table.cmp td b{color:var(--txt);}
+
+.summary{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px;margin-top:10px;}
+.summary h2{margin-top:0;font-size:22px;color:var(--c4);}
+.summary table{width:100%;border-collapse:collapse;font-size:13px;}
+.summary th,.summary td{border:1px solid var(--border);padding:8px 10px;}
+.summary th{background:#0d1f30;color:var(--c2);text-align:left;}
+
+footer{margin-top:30px;text-align:center;}
+.source{color:var(--sub);font-size:12.5px;margin-bottom:14px;}
+.actions button{background:var(--c2);color:#0a1929;border:none;padding:10px 20px;border-radius:8px;font-weight:700;font-size:13px;cursor:pointer;margin:0 6px;}
+.actions button:hover{opacity:.9;}
+
+@media(max-width:768px){
+  h1{font-size:30px;}
+  .topic{padding:18px;}
+  .tabs{overflow-x:auto;flex-wrap:nowrap;}
+}
+@media(max-width:375px){
+  h1{font-size:24px;}
+  .formula-box{font-size:14px;}
+}
+</style>
+</head>
+<body>
+<div id="container">
+  <div class="top-bar">📚 Revisão Rápida — Concursos</div>
+  <h1>Matemática Financeira: <span>o guia definitivo</span> para a prova</h1>
+  <p class="subtitle">10 tópicos essenciais cobrados por Cebraspe, FGV, FCC e Vunesp — fórmulas, pegadinhas e exemplos resolvidos em um só lugar.</p>
+
+  <div class="chart-card">
+    <h2>Juro Simples vs. Juro Composto</h2>
+    <p class="desc">Simulação: capital de R$ 1.000,00 a 10% por período, ao longo de 10 períodos. Observe o cruzamento em n = 1.</p>
+    <div id="growthChart"></div>
+    <div class="legend-note">
+      <span><span class="dot" style="background:#2A9D8F"></span> Juro Simples — crescimento linear</span>
+      <span><span class="dot" style="background:#E76F51"></span> Juro Composto — crescimento exponencial</span>
+    </div>
+  </div>
+
+  <div class="tabs" id="tabs"></div>
+  <div id="topics"></div>
+
+  <div class="summary">
+    <h2>📎 Quadro-Resumo — Cola de Última Hora</h2>
+    <table>
+      <tr><th>Tópico</th><th>Fórmula</th><th>Gatilho</th></tr>
+      <tr><td>Aumentos/descontos sucessivos</td><td>$$V_f=V_0(1\pm i_1)(1\pm i_2)$$</td><td>Multiplica-se os fatores</td></tr>
+      <tr><td>Juro Simples</td><td>$$J=C\cdot i\cdot n \quad M=C(1+i\cdot n)$$</td><td>$$i$$ e $$n$$ na mesma unidade</td></tr>
+      <tr><td>Juro Composto</td><td>$$M=C(1+i)^n$$</td><td>Crescimento em PG</td></tr>
+      <tr><td>Nominal → Efetiva</td><td>$$i_{ef}=i_{nom}/k$$</td><td>Conversão por divisão simples</td></tr>
+      <tr><td>Taxas equivalentes compostas</td><td>$$(1+i_1)^{n_1}=(1+i_2)^{n_2}$$</td><td>Mudar unidade da taxa efetiva</td></tr>
+      <tr><td>Desconto Racional</td><td>$$D_r=\dfrac{N\cdot i\cdot n}{1+i\cdot n}$$</td><td>"Por dentro" — incide sobre $$V_r$$</td></tr>
+      <tr><td>Desconto Comercial</td><td>$$D_c=N\cdot i\cdot n$$</td><td>"Por fora" — incide sobre $$N$$</td></tr>
+      <tr><td>Relação entre descontos</td><td>$$D_c=D_r(1+i\cdot n)$$</td><td>$$D_c > D_r$$ sempre</td></tr>
+      <tr><td>Equivalência composta</td><td>$$\sum C_k(1+i)^{\Delta t}=\sum C'_j(1+i)^{\Delta t}$$</td><td>Mesma data focal</td></tr>
+    </table>
+  </div>
+
+  <footer>
+    <p class="source">Fonte: <strong>Guia de Matemática Financeira para Concursos</strong> · Conteúdo didático de revisão</p>
+    <div class="actions">
+      <button onclick="exportPNG()">📥 PNG</button>
+      <button onclick="exportHTML()">📥 HTML</button>
+    </div>
+  </footer>
+</div>
+
+<script>
+const topics = [
+{
+  id:'porcentagem', label:'1. Porcentagem',
+  title:'Porcentagem',
+  def:'Razão cujo denominador é 100. Representa fração de um valor total, aplicada em aumentos, reduções, lucros e prejuízos sobre uma base especificada no enunciado.',
+  formulas:['Fator\\ de\\ Aumento = 1+i','Fator\\ de\\ Desconto = 1-i','V_f = V_0\\cdot(1\\pm i_1)\\cdot(1\\pm i_2)\\cdots(1\\pm i_n)'],
+  legend:['<b>i</b>: taxa percentual na forma decimal (ex.: 10% = 0,10). Aparece como "porcento", "taxa de remarcação", "abatimento" ou "margem".','<b>V₀</b>: valor inicial ou base de cálculo — "preço original", "valor de custo" ou "preço de tabela".','<b>Lucro sobre custo</b>: base é o preço de custo. <b>Lucro sobre venda</b>: base é o preço de venda.'],
+  example:'<b>(Estilo FGV)</b> Produto de R$ 100,00 sofre aumento de 20% e depois desconto de 20%. Valor final?<br>Fator aumento: 1,20 · Fator desconto: 0,80 → 100 × 0,96 = <b>R$ 96,00</b>',
+  trap:'Aumentos e descontos sucessivos não se somam aritmeticamente (20% + (-20%) ≠ 0%, resulta em perda líquida de 4%). Cuidado com a base do lucro: "sobre a venda" ≠ "sobre o custo".'
+},
+{
+  id:'juros', label:'2. Juros e Taxas',
+  title:'Juros e Taxas de Juros',
+  def:'Juro é a remuneração paga pelo uso do capital alheio durante certo tempo. A taxa de juros é a razão entre o rendimento gerado e o capital investido, numa unidade de tempo.',
+  formulas:['i = \\dfrac{J}{C}'],
+  legend:['<b>J</b>: juros em moeda (R$) — "rendimento", "remuneração", "encargo".','<b>C</b>: capital inicial (R$) — "principal", "valor aplicado", "empréstimo", "valor presente".','<b>i</b>: taxa de juros. Unidades: a.m. (mês), a.a. (ano), a.d. (dia), a.t. (trimestre), a.s. (semestre).'],
+  example:'<b>(Estilo Cebraspe)</b> Capital de R$ 5.000,00 gerou R$ 250,00 de rendimento. Taxa do período?<br>i = 250/5000 = <b>5%</b>',
+  trap:'Não confundir valor absoluto (J, em R$) com valor relativo (i, em %). Sempre converter a taxa para decimal antes de usar nas fórmulas.'
+},
+{
+  id:'simples', label:'3. Juro Simples',
+  title:'Juro Simples',
+  def:'Regime em que a taxa de juros incide apenas sobre o capital inicial em todos os períodos. Ganho linear.',
+  formulas:['J = C\\cdot i\\cdot n','M = C\\cdot(1+i\\cdot n)'],
+  legend:['<b>J</b>: juros acumulados (R$).','<b>C</b>: capital inicial (R$).','<b>i, n</b>: taxa e número de períodos (mesma unidade de tempo).','<b>M</b>: montante final — "valor futuro", "resgate", "total a pagar".'],
+  example:'<b>(Estilo Vunesp)</b> R$ 1.200,00 a juros simples de 2% a.m. por 1 ano e 3 meses (=15 meses).<br>M = 1200×(1+0,02×15) = 1200×1,30 = <b>R$ 1.560,00</b>',
+  trap:'Unidades de tempo divergentes (taxa ao mês com prazo em anos) exigem conversão pro rata temporis. Por padrão adota-se mês comercial (30 dias) e ano comercial (360 dias).'
+},
+{
+  id:'composto', label:'4. Juro Composto',
+  title:'Juro Composto',
+  def:'Regime em que a taxa incide sobre o montante acumulado do período anterior ("juros sobre juros"). Crescimento exponencial.',
+  formulas:['M = C\\cdot(1+i)^n','J = M-C = C\\cdot[(1+i)^n-1]'],
+  legend:['<b>M</b>: montante/valor futuro (FV).','<b>C</b>: capital/valor presente (PV).','<b>i</b>: taxa efetiva por período (decimal).','<b>n</b>: número de períodos de capitalização.','<b>(1+i)ⁿ</b>: fator de acumulação de capital.'],
+  example:'<b>(Estilo FCC)</b> R$ 2.000,00 a juros compostos de 10% a.a. por 3 anos.<br>M = 2000×(1,10)³ = 2000×1,331 = R$ 2.662,00 → J = <b>R$ 662,00</b>',
+  trap:'Não calcular os juros por multiplicação simples (J = C·i·n) em regime composto. Evite arredondar precocemente o fator (1+i)ⁿ.'
+},
+{
+  id:'sistemas', label:'5. Simples vs. Composto',
+  title:'Sistemas de Capitalização (Simples vs. Composto)',
+  def:'Comparativo do comportamento do montante ao longo do tempo. Para n=1 os montantes são iguais; para 0<n<1 (fracionário) o simples rende mais; para n>1 o composto supera o simples.',
+  formulas:[],
+  legend:[],
+  tableHTML:`<table class="cmp"><tr><th>Critério</th><th>Juro Simples</th><th>Juro Composto</th></tr>
+  <tr><td>Crescimento</td><td>Linear (PA)</td><td>Exponencial (PG)</td></tr>
+  <tr><td>Base de cálculo</td><td>Constante (C inicial)</td><td>Variável (M do período anterior)</td></tr>
+  <tr><td>Taxas equivalentes</td><td>Proporcionais</td><td>Exponenciais</td></tr>
+  <tr><td>Uso em provas</td><td>Curto prazo, descontos</td><td>Sistema financeiro em geral</td></tr></table>`,
+  example:'<b>(Estilo Cebraspe)</b> Julgue: para 6 meses a 12% a.a., o montante simples é superior ao composto.<br><b>CERTO</b> — pois n = 0,5 < 1 na unidade da taxa, o simples rende mais.',
+  trap:'Não é verdade que composto é sempre maior — para n fracionário (n<1) o juro simples gera montante maior que o composto.'
+},
+{
+  id:'nominal', label:'6. Nominal vs. Efetiva',
+  title:'Taxa Efetiva e Taxa Nominal',
+  def:'Taxa Nominal: declarada, cujo período de referência não coincide com o de capitalização (ex.: 24% a.a. capitalização mensal). Taxa Efetiva: taxa real por período de capitalização.',
+  formulas:['i_{ef.periodo}=\\dfrac{i_{nom}}{k}','(1+i_{ef.anual})=(1+i_{ef.periodo})^k'],
+  legend:['<b>i_nom</b>: taxa do contrato (proporcional à efetiva do período).','<b>k</b>: nº de períodos de capitalização no período da taxa nominal (ex.: taxa anual, capitalização mensal → k=12).','<b>i_ef</b>: taxa real por ciclo de capitalização.'],
+  example:'<b>(Estilo FCC)</b> Taxa nominal 12% a.a., capitalização mensal → efetiva anual?<br>i_m=1%. (1,01)¹²≈1,1268 → efetiva anual = <b>12,68% a.a.</b>',
+  trap:'Conversão nominal → efetiva do período é SEMPRE divisão simples (proporcional). Expressões como "com capitalização mensal/trimestral" denunciam taxa nominal.'
+},
+{
+  id:'desc_simples', label:'7. Desconto Simples',
+  title:'Desconto Simples',
+  def:'Operação de liquidação antecipada de título de crédito (duplicata, promissória) antes do vencimento, sob regime de juro simples.',
+  formulas:['V_d=N-D'],
+  legend:['<b>N</b>: Valor Nominal (valor de face), devido no vencimento.','<b>V_d</b>: Valor Descontado/Atual/Líquido, pago na antecipação.','<b>D</b>: valor do desconto (R$).','<b>i, n</b>: taxa de desconto e tempo de antecipação.'],
+  example:'',
+  trap:''
+},
+{
+  id:'desc_racional', label:'8. Desc. Racional',
+  title:'Desconto Racional (Por Dentro)',
+  def:'Desconto verdadeiro/justo: a taxa incide sobre o Valor Atual (Vr), equivalente ao juro simples aplicado ao valor presente.',
+  formulas:['D_r=\\dfrac{N\\cdot i\\cdot n}{1+i\\cdot n}','V_r=\\dfrac{N}{1+i\\cdot n}'],
+  legend:['<b>D_r</b>: desconto racional simples.','<b>V_r</b>: valor atual racional (líquido).','<b>N</b>: valor nominal.'],
+  example:'<b>(Estilo Vunesp)</b> Título de R$ 1.100,00 resgatado 2 meses antes, taxa racional 5% a.m.<br>D_r = (1100×0,05×2)/(1+0,10) = 110/1,10 = <b>R$ 100,00</b>',
+  trap:'Gatilho: "por dentro", "racional", "justo".'
+},
+{
+  id:'desc_comercial', label:'9. Desc. Comercial',
+  title:'Desconto Bancário / Comercial (Por Fora)',
+  def:'Desconto praticado no mercado financeiro. A taxa incide sobre o Valor Nominal (N), gerando desconto maior que o racional.',
+  formulas:['D_c=N\\cdot i\\cdot n','V_c=N\\cdot(1-i\\cdot n)','D_c=D_r\\cdot(1+i\\cdot n)'],
+  legend:['<b>D_c</b>: desconto comercial/bancário.','<b>V_c</b>: valor atual comercial.'],
+  tableHTML:`<table class="cmp"><tr><th>Característica</th><th>Racional (Por Dentro)</th><th>Comercial (Por Fora)</th></tr>
+  <tr><td>Base de cálculo</td><td>Sobre V_r</td><td>Sobre N</td></tr>
+  <tr><td>Valor do desconto</td><td>Menor (D_r)</td><td>Maior (D_c)</td></tr>
+  <tr><td>Uso prático</td><td>Modelo teórico</td><td>Prática bancária</td></tr>
+  <tr><td>Gatilhos</td><td>"por dentro", "racional"</td><td>"por fora", "comercial", "bancário"</td></tr></table>`,
+  example:'<b>(Estilo FGV)</b> Título de R$ 1.000,00, antecipado em 3 meses a 2% a.m. (comercial).<br>D_c = 1000×0,02×3 = <b>R$ 60,00</b> → V_c = R$ 940,00',
+  trap:'Macete: "Dentro" → Vr (Valor Atual); "Fora" → N (Nominal). Se i·n ≥ 1 no desconto comercial, o valor atual fica zero ou negativo.'
+},
+{
+  id:'equivalencia', label:'10. Equivalência',
+  title:'Equivalência de Capitais',
+  def:'Dois conjuntos de obrigações são equivalentes quando, levados a uma mesma data focal sob a mesma taxa, a soma de seus valores é igual.',
+  formulas:['\\text{Simples: } \\sum C_k(1+i\\cdot\\Delta t_k)=\\sum C\'_j(1+i\\cdot\\Delta t_j)','\\text{Composto: } \\sum C_k(1+i)^{\\Delta t_k}=\\sum C\'_j(1+i)^{\\Delta t_j}'],
+  legend:['<b>Data focal (t₀)</b>: momento escolhido para comparar/somar fluxos.','Trazer para a data focal: dividir por (1+i)ⁿ (composto) ou (1+i·n) (simples).','Levar para a data focal: multiplicar pelos mesmos fatores.'],
+  example:'<b>(Estilo Cebraspe)</b> Dívida de R$1.000 hoje + R$1.210 em 2 anos, substituídas por pagto único no ano 1, taxa composta 10% a.a.<br>1000×1,10=1100; 1210/1,10=1100 → X=1100+1100=<b>R$ 2.200,00</b>',
+  trap:'No regime SIMPLES a data focal deve ser a do contrato (mudar a data focal altera o resultado). Nunca some capitais em datas diferentes sem transportá-los primeiro.'
+}
+];
+
+const tabsEl = document.getElementById('tabs');
+const topicsEl = document.getElementById('topics');
+
+topics.forEach((t,i)=>{
+  const btn = document.createElement('button');
+  btn.className = 'tab-btn' + (i===0?' active':'');
+  btn.textContent = t.label;
+  btn.onclick = ()=>selectTab(i);
+  tabsEl.appendChild(btn);
+
+  const div = document.createElement('div');
+  div.className = 'topic' + (i===0?' active':'');
+  div.id = 'topic-'+t.id;
+  let html = `<h3>${t.title}</h3><p class="def">${t.def}</p>`;
+  if(t.formulas && t.formulas.length){
+    html += `<div class="block-title">Fórmulas</div><div class="formula-box">`;
+    html += t.formulas.map(f=>`$$${f}$$`).join('<br><br>');
+    html += `</div>`;
+  }
+  if(t.legend && t.legend.length){
+    html += `<div class="block-title">Legenda</div><ul class="legend-list">${t.legend.map(l=>`<li>${l}</li>`).join('')}</ul>`;
+  }
+  if(t.tableHTML){
+    html += `<div class="block-title">Comparativo</div>${t.tableHTML}`;
+  }
+  if(t.example){
+    html += `<div class="block-title">Exemplo resolvido</div><div class="example-box">${t.example}</div>`;
+  }
+  if(t.trap){
+    html += `<div class="block-title">Pegadinhas</div><div class="trap">${t.trap}</div>`;
+  }
+  div.innerHTML = html;
+  topicsEl.appendChild(div);
+});
+
+function selectTab(i){
+  document.querySelectorAll('.tab-btn').forEach((b,idx)=>b.classList.toggle('active', idx===i));
+  document.querySelectorAll('.topic').forEach((d,idx)=>d.classList.toggle('active', idx===i));
+  if(window.renderMathInElement){
+    renderMathInElement(document.getElementById('topic-'+topics[i].id), {delimiters:[{left:'$$',right:'$$',display:false}]});
+  }
+}
+
+window.addEventListener('load', ()=>{
+  if(window.renderMathInElement){
+    renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:false}]});
+  }
+});
+
+// Growth chart: Simples vs Composto, C=1000, i=10%, n=0..10
+const n = Array.from({length:11},(_,k)=>k);
+const simples = n.map(k=>1000*(1+0.10*k));
+const composto = n.map(k=>1000*Math.pow(1.10,k));
+
+const chart = new ApexCharts(document.querySelector("#growthChart"), {
+  chart:{ type:'line', height:320, background:'transparent', toolbar:{show:false}, fontFamily:'Manrope' },
+  theme:{ mode:'dark' },
+  series:[
+    { name:'Juro Simples', data: simples },
+    { name:'Juro Composto', data: composto }
+  ],
+  colors:['#2A9D8F','#E76F51'],
+  stroke:{ curve:'straight', width:3 },
+  markers:{ size:5, strokeWidth:0 },
+  grid:{ borderColor:'#22415c' },
+  xaxis:{
+    categories:n.map(k=>'n='+k),
+    labels:{ style:{ colors:'#9db2c4', fontSize:'11px' } },
+    axisBorder:{show:false}, axisTicks:{show:false}
+  },
+  yaxis:{
+    min:0, max:3000, tickAmount:6,
+    labels:{ formatter:v=>'R$ '+v.toFixed(0), style:{ colors:'#9db2c4', fontSize:'11px' } }
+  },
+  legend:{ show:false },
+  dataLabels:{ enabled:false },
+  tooltip:{ theme:'dark', y:{ formatter:v=>'R$ '+v.toFixed(2) } }
+});
+chart.render();
+
+async function exportPNG(){
+  try{
+    const canvas = await html2canvas(document.getElementById('container'), { scale:2, backgroundColor:'#0a1929', logging:false });
+    const link = document.createElement('a');
+    link.download = 'guia-matematica-financeira.png';
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+  }catch(err){ alert('Erro ao exportar PNG: '+err.message); }
+}
+function exportHTML(){
+  const blob = new Blob([document.documentElement.outerHTML], {type:'text/html'});
+  const link = document.createElement('a');
+  link.download = 'guia-matematica-financeira.html';
+  link.href = URL.createObjectURL(blob);
+  link.click();
+}
+</script>
+</body>
+</html>
